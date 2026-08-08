@@ -1,0 +1,36 @@
+{
+  "version": "53.0.0",
+  "files": {
+    "684b1d3d109b137fc1686f1a3bfa13085f20d0878b84d30b02d1a9b5a2f0ddce": {
+      "displayName": "SyncInventoryFn/Code",
+      "source": {
+        "path": "asset.684b1d3d109b137fc1686f1a3bfa13085f20d0878b84d30b02d1a9b5a2f0ddce",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "221082213226-us-east-1-b8bb837f": {
+          "bucketName": "cdk-hnb659fds-assets-221082213226-us-east-1",
+          "objectKey": "684b1d3d109b137fc1686f1a3bfa13085f20d0878b84d30b02d1a9b5a2f0ddce.zip",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::221082213226:role/cdk-hnb659fds-file-publishing-role-221082213226-us-east-1"
+        }
+      }
+    },
+    "819e6ed474a6819496d1da9c557b0cab189a8d3ac989fbb5cf4bac13a940a2e1": {
+      "displayName": "InventoryBackendStack Template",
+      "source": {
+        "path": "InventoryBackendStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "221082213226-us-east-1-ad3b5dcf": {
+          "bucketName": "cdk-hnb659fds-assets-221082213226-us-east-1",
+          "objectKey": "819e6ed474a6819496d1da9c557b0cab189a8d3ac989fbb5cf4bac13a940a2e1.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::221082213226:role/cdk-hnb659fds-file-publishing-role-221082213226-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

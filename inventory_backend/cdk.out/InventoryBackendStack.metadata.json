@@ -1,0 +1,2451 @@
+{
+  "/InventoryBackendStack": [
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryTable": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "tableName": "*",
+        "partitionKey": {
+          "name": "*",
+          "type": "S"
+        },
+        "billingMode": "PAY_PER_REQUEST",
+        "removalPolicy": "retain"
+      }
+    },
+    {
+      "type": "aws:cdk:hasPhysicalName",
+      "data": {
+        "Ref": "InventoryTableFD135387"
+      }
+    }
+  ],
+  "/InventoryBackendStack/TransactionsTable": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "tableName": "*",
+        "partitionKey": {
+          "name": "*",
+          "type": "S"
+        },
+        "billingMode": "PAY_PER_REQUEST",
+        "removalPolicy": "retain"
+      }
+    },
+    {
+      "type": "aws:cdk:hasPhysicalName",
+      "data": {
+        "Ref": "TransactionsTable0A011FCB"
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addGlobalSecondaryIndex": [
+          {
+            "indexName": "*"
+          }
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addGlobalSecondaryIndex": [
+          {
+            "indexName": "*"
+          }
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/SyncInventoryFn": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "functionName": "*",
+        "runtime": "*",
+        "handler": "*",
+        "code": "*",
+        "environment": "*"
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addEnvironment": [
+          "*",
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addEnvironment": [
+          "*",
+          "*"
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/SyncTransactionsFn": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "functionName": "*",
+        "runtime": "*",
+        "handler": "*",
+        "code": "*",
+        "environment": "*"
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addEnvironment": [
+          "*",
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addEnvironment": [
+          "*",
+          "*"
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/GetInventoryFn": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "functionName": "*",
+        "runtime": "*",
+        "handler": "*",
+        "code": "*",
+        "environment": "*"
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addEnvironment": [
+          "*",
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addEnvironment": [
+          "*",
+          "*"
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/GetItemTxnsFn": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "functionName": "*",
+        "runtime": "*",
+        "handler": "*",
+        "code": "*",
+        "environment": "*"
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addEnvironment": [
+          "*",
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addEnvironment": [
+          "*",
+          "*"
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/GetDateTxnsFn": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "functionName": "*",
+        "runtime": "*",
+        "handler": "*",
+        "code": "*",
+        "environment": "*"
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addEnvironment": [
+          "*",
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addEnvironment": [
+          "*",
+          "*"
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/GetOverallStatsFn": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "functionName": "*",
+        "runtime": "*",
+        "handler": "*",
+        "code": "*",
+        "environment": "*"
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addEnvironment": [
+          "*",
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addEnvironment": [
+          "*",
+          "*"
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "restApiName": "*",
+        "defaultCorsPreflightOptions": {
+          "allowOrigins": "*",
+          "allowMethods": "*",
+          "allowHeaders": "*"
+        }
+      }
+    }
+  ],
+  "/InventoryBackendStack/BootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "BootstrapVersion"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/InventoryBackendStack/CheckBootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CheckBootstrapVersion"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryTable/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryTableFD135387"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Table2 in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:12:28)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryTable/ScalingRole": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": "*"
+    }
+  ],
+  "/InventoryBackendStack/TransactionsTable/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "TransactionsTable0A011FCB"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Table2 in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:19:31)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/TransactionsTable/ScalingRole": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": "*"
+    }
+  ],
+  "/InventoryBackendStack/SyncInventoryFn/ServiceRole": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "assumedBy": {
+          "principalAccount": "*",
+          "assumeRoleAction": "*"
+        },
+        "managedPolicies": [
+          {
+            "managedPolicyArn": "*"
+          }
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToPrincipalPolicy": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachInlinePolicy": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachInlinePolicy": [
+          "*"
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/SyncInventoryFn/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SyncInventoryFn4BFECAC4"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "makeLambda (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:40:46)",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:50:34)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/SyncInventoryFn/LogGroup": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "logGroupName": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/SyncTransactionsFn/ServiceRole": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "assumedBy": {
+          "principalAccount": "*",
+          "assumeRoleAction": "*"
+        },
+        "managedPolicies": [
+          {
+            "managedPolicyArn": "*"
+          }
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToPrincipalPolicy": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachInlinePolicy": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachInlinePolicy": [
+          "*"
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/SyncTransactionsFn/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SyncTransactionsFn7FA985F4"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "makeLambda (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:40:46)",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:51:34)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/SyncTransactionsFn/LogGroup": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "logGroupName": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/GetInventoryFn/ServiceRole": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "assumedBy": {
+          "principalAccount": "*",
+          "assumeRoleAction": "*"
+        },
+        "managedPolicies": [
+          {
+            "managedPolicyArn": "*"
+          }
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToPrincipalPolicy": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachInlinePolicy": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachInlinePolicy": [
+          "*"
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/GetInventoryFn/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "GetInventoryFn920971C1"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "makeLambda (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:40:46)",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:52:34)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/GetInventoryFn/LogGroup": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "logGroupName": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/GetItemTxnsFn/ServiceRole": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "assumedBy": {
+          "principalAccount": "*",
+          "assumeRoleAction": "*"
+        },
+        "managedPolicies": [
+          {
+            "managedPolicyArn": "*"
+          }
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToPrincipalPolicy": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachInlinePolicy": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachInlinePolicy": [
+          "*"
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/GetItemTxnsFn/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "GetItemTxnsFn7C8E694A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "makeLambda (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:40:46)",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:53:34)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/GetItemTxnsFn/LogGroup": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "logGroupName": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/GetDateTxnsFn/ServiceRole": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "assumedBy": {
+          "principalAccount": "*",
+          "assumeRoleAction": "*"
+        },
+        "managedPolicies": [
+          {
+            "managedPolicyArn": "*"
+          }
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToPrincipalPolicy": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachInlinePolicy": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachInlinePolicy": [
+          "*"
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/GetDateTxnsFn/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "GetDateTxnsFn5FA48304"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "makeLambda (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:40:46)",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:54:34)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/GetDateTxnsFn/LogGroup": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "logGroupName": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/GetOverallStatsFn/ServiceRole": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "assumedBy": {
+          "principalAccount": "*",
+          "assumeRoleAction": "*"
+        },
+        "managedPolicies": [
+          {
+            "managedPolicyArn": "*"
+          }
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToPrincipalPolicy": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachInlinePolicy": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachInlinePolicy": [
+          "*"
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/GetOverallStatsFn/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "GetOverallStatsFn653400F6"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "makeLambda (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:40:46)",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:55:34)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/GetOverallStatsFn/LogGroup": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "logGroupName": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApi49B09E7D"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new RestApi2 in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:69:17)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Deployment": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "description": "*",
+        "api": "*",
+        "retainDeployments": "*"
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addToLogicalId": [
+          {}
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/DeploymentStage.prod": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "deployment": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Endpoint": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApiEndpoint825CF96A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new RestApi2 in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:69:17)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": "*"
+    }
+  ],
+  "/InventoryBackendStack/CDKMetadata/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CDKMetadata"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...aws-cdk-lib, node internals...",
+        "(no user code in 10 frames, use --stack-trace-limit to capture more)"
+      ]
+    }
+  ],
+  "/InventoryBackendStack/SyncInventoryFn/ServiceRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SyncInventoryFnServiceRole64BB65E7"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "makeLambda (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:40:46)",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:50:34)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/SyncInventoryFn/ServiceRole/DefaultPolicy": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": "*"
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachToRole": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachToRole": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addStatements": [
+          {}
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/SyncInventoryFn/Code/AssetBucket": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": "*"
+    }
+  ],
+  "/InventoryBackendStack/SyncInventoryFn/LogGroup/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SyncInventoryFnLogGroup13CE72A2"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "makeLambda (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:40:46)",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:50:34)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/SyncTransactionsFn/ServiceRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SyncTransactionsFnServiceRole3F1D6C50"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "makeLambda (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:40:46)",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:51:34)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/SyncTransactionsFn/ServiceRole/DefaultPolicy": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": "*"
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachToRole": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachToRole": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addStatements": [
+          {}
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/SyncTransactionsFn/Code/AssetBucket": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": "*"
+    }
+  ],
+  "/InventoryBackendStack/SyncTransactionsFn/LogGroup/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SyncTransactionsFnLogGroupC3EE3AB1"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "makeLambda (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:40:46)",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:51:34)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/GetInventoryFn/ServiceRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "GetInventoryFnServiceRole791211DD"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "makeLambda (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:40:46)",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:52:34)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/GetInventoryFn/ServiceRole/DefaultPolicy": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": "*"
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachToRole": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachToRole": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addStatements": [
+          {}
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/GetInventoryFn/Code/AssetBucket": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": "*"
+    }
+  ],
+  "/InventoryBackendStack/GetInventoryFn/LogGroup/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "GetInventoryFnLogGroup21C4B61E"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "makeLambda (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:40:46)",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:52:34)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/GetItemTxnsFn/ServiceRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "GetItemTxnsFnServiceRoleBE3DBD7F"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "makeLambda (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:40:46)",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:53:34)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/GetItemTxnsFn/ServiceRole/DefaultPolicy": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": "*"
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachToRole": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachToRole": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addStatements": [
+          {}
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/GetItemTxnsFn/Code/AssetBucket": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": "*"
+    }
+  ],
+  "/InventoryBackendStack/GetItemTxnsFn/LogGroup/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "GetItemTxnsFnLogGroupE84A0D23"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "makeLambda (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:40:46)",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:53:34)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/GetDateTxnsFn/ServiceRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "GetDateTxnsFnServiceRoleAC366AA7"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "makeLambda (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:40:46)",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:54:34)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/GetDateTxnsFn/ServiceRole/DefaultPolicy": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": "*"
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachToRole": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachToRole": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addStatements": [
+          {}
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/GetDateTxnsFn/Code/AssetBucket": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": "*"
+    }
+  ],
+  "/InventoryBackendStack/GetDateTxnsFn/LogGroup/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "GetDateTxnsFnLogGroup68990654"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "makeLambda (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:40:46)",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:54:34)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/GetOverallStatsFn/ServiceRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "GetOverallStatsFnServiceRole568724A9"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "makeLambda (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:40:46)",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:55:34)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/GetOverallStatsFn/ServiceRole/DefaultPolicy": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": "*"
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachToRole": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachToRole": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addStatements": [
+          {}
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/GetOverallStatsFn/Code/AssetBucket": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": "*"
+    }
+  ],
+  "/InventoryBackendStack/GetOverallStatsFn/LogGroup/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "GetOverallStatsFnLogGroup939FD0CD"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "makeLambda (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:40:46)",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:55:34)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Deployment/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApiDeployment382203FB9cbf8467cb683a660dc02339d9dd9e71"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new RestApi2 in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:69:17)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/DeploymentStage.prod/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApiDeploymentStageprod5D1FE13B"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new RestApi2 in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:69:17)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/OPTIONS": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "resource": "*",
+        "httpMethod": "*",
+        "integration": "*",
+        "options": {
+          "authorizer": {
+            "authorizerId": "*",
+            "authorizationType": "*"
+          },
+          "apiKeyRequired": false,
+          "authorizationType": "*",
+          "methodResponses": [
+            {
+              "statusCode": "*",
+              "responseParameters": "*"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addMethodResponse": [
+          {
+            "statusCode": "*",
+            "responseParameters": "*"
+          }
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "parent": "*",
+        "pathPart": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/inventory": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "parent": "*",
+        "pathPart": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "parent": "*",
+        "pathPart": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/SyncInventoryFn/ServiceRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SyncInventoryFnServiceRoleDefaultPolicyD599B2D4"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.grant in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:59:20)"
+      ]
+    }
+  ],
+  "/InventoryBackendStack/SyncTransactionsFn/ServiceRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SyncTransactionsFnServiceRoleDefaultPolicy27E97399"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.grant in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:62:23)"
+      ]
+    }
+  ],
+  "/InventoryBackendStack/GetInventoryFn/ServiceRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "GetInventoryFnServiceRoleDefaultPolicy393DBF34"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.grant in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:60:20)"
+      ]
+    }
+  ],
+  "/InventoryBackendStack/GetItemTxnsFn/ServiceRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "GetItemTxnsFnServiceRoleDefaultPolicy334EF5CC"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.grant in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:63:23)"
+      ]
+    }
+  ],
+  "/InventoryBackendStack/GetDateTxnsFn/ServiceRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "GetDateTxnsFnServiceRoleDefaultPolicy4964B394"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.grant in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:64:23)"
+      ]
+    }
+  ],
+  "/InventoryBackendStack/GetOverallStatsFn/ServiceRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "GetOverallStatsFnServiceRoleDefaultPolicy279DFC06"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.grant in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:65:23)"
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApiOPTIONS9CCF6FDB"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new RestApi2 in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:69:17)"
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApisyncC4B1DC8E"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addResource in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:82:27)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync/OPTIONS": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "resource": "*",
+        "httpMethod": "*",
+        "integration": "*",
+        "options": {
+          "authorizer": {
+            "authorizerId": "*",
+            "authorizationType": "*"
+          },
+          "apiKeyRequired": false,
+          "authorizationType": "*",
+          "methodResponses": [
+            {
+              "statusCode": "*",
+              "responseParameters": "*"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addMethodResponse": [
+          {
+            "statusCode": "*",
+            "responseParameters": "*"
+          }
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync/inventory": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "parent": "*",
+        "pathPart": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync/transactions": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "parent": "*",
+        "pathPart": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/inventory/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApiinventory42862087"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addResource in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:87:14)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/inventory/OPTIONS": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "resource": "*",
+        "httpMethod": "*",
+        "integration": "*",
+        "options": {
+          "authorizer": {
+            "authorizerId": "*",
+            "authorizationType": "*"
+          },
+          "apiKeyRequired": false,
+          "authorizationType": "*",
+          "methodResponses": [
+            {
+              "statusCode": "*",
+              "responseParameters": "*"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addMethodResponse": [
+          {
+            "statusCode": "*",
+            "responseParameters": "*"
+          }
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/inventory/GET": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "resource": "*",
+        "httpMethod": "*",
+        "integration": "*",
+        "options": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApireports27D625B8"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addResource in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:92:30)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/OPTIONS": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "resource": "*",
+        "httpMethod": "*",
+        "integration": "*",
+        "options": {
+          "authorizer": {
+            "authorizerId": "*",
+            "authorizationType": "*"
+          },
+          "apiKeyRequired": false,
+          "authorizationType": "*",
+          "methodResponses": [
+            {
+              "statusCode": "*",
+              "responseParameters": "*"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addMethodResponse": [
+          {
+            "statusCode": "*",
+            "responseParameters": "*"
+          }
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/item": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "parent": "*",
+        "pathPart": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/date": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "parent": "*",
+        "pathPart": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/overall": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "parent": "*",
+        "pathPart": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApisyncOPTIONS699DAC9B"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addResource in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:82:27)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)"
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync/inventory/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApisyncinventory275CF56E"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:83:10)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync/inventory/OPTIONS": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "resource": "*",
+        "httpMethod": "*",
+        "integration": "*",
+        "options": {
+          "authorizer": {
+            "authorizerId": "*",
+            "authorizationType": "*"
+          },
+          "apiKeyRequired": false,
+          "authorizationType": "*",
+          "methodResponses": [
+            {
+              "statusCode": "*",
+              "responseParameters": "*"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addMethodResponse": [
+          {
+            "statusCode": "*",
+            "responseParameters": "*"
+          }
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync/inventory/POST": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "resource": "*",
+        "httpMethod": "*",
+        "integration": "*",
+        "options": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync/transactions/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApisynctransactionsEE1A4E4A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:84:10)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync/transactions/OPTIONS": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "resource": "*",
+        "httpMethod": "*",
+        "integration": "*",
+        "options": {
+          "authorizer": {
+            "authorizerId": "*",
+            "authorizationType": "*"
+          },
+          "apiKeyRequired": false,
+          "authorizationType": "*",
+          "methodResponses": [
+            {
+              "statusCode": "*",
+              "responseParameters": "*"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addMethodResponse": [
+          {
+            "statusCode": "*",
+            "responseParameters": "*"
+          }
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync/transactions/POST": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "resource": "*",
+        "httpMethod": "*",
+        "integration": "*",
+        "options": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/inventory/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApiinventoryOPTIONS05D0F3F5"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addResource in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:87:14)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)"
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/inventory/GET/ApiPermission.InventoryBackendStackInventoryApiBF68F942.GET..inventory": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApiinventoryGETApiPermissionInventoryBackendStackInventoryApiBF68F942GETinventory3013A1EE"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:87:39)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/inventory/GET/ApiPermission.Test.InventoryBackendStackInventoryApiBF68F942.GET..inventory": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApiinventoryGETApiPermissionTestInventoryBackendStackInventoryApiBF68F942GETinventory83655BFF"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:87:39)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/inventory/GET/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApiinventoryGET006FAEB1"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:87:39)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApireportsOPTIONS21EC611A"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...RootResource.addResource in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:92:30)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)"
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/item/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApireportsitem1962B90B"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:93:13)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/item/OPTIONS": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "resource": "*",
+        "httpMethod": "*",
+        "integration": "*",
+        "options": {
+          "authorizer": {
+            "authorizerId": "*",
+            "authorizationType": "*"
+          },
+          "apiKeyRequired": false,
+          "authorizationType": "*",
+          "methodResponses": [
+            {
+              "statusCode": "*",
+              "responseParameters": "*"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addMethodResponse": [
+          {
+            "statusCode": "*",
+            "responseParameters": "*"
+          }
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/item/GET": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "resource": "*",
+        "httpMethod": "*",
+        "integration": "*",
+        "options": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/date/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApireportsdate7C2D1FCB"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:94:13)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/date/OPTIONS": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "resource": "*",
+        "httpMethod": "*",
+        "integration": "*",
+        "options": {
+          "authorizer": {
+            "authorizerId": "*",
+            "authorizationType": "*"
+          },
+          "apiKeyRequired": false,
+          "authorizationType": "*",
+          "methodResponses": [
+            {
+              "statusCode": "*",
+              "responseParameters": "*"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addMethodResponse": [
+          {
+            "statusCode": "*",
+            "responseParameters": "*"
+          }
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/date/GET": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "resource": "*",
+        "httpMethod": "*",
+        "integration": "*",
+        "options": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/overall/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApireportsoverall3BB97BD9"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:95:13)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/overall/OPTIONS": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "resource": "*",
+        "httpMethod": "*",
+        "integration": "*",
+        "options": {
+          "authorizer": {
+            "authorizerId": "*",
+            "authorizationType": "*"
+          },
+          "apiKeyRequired": false,
+          "authorizationType": "*",
+          "methodResponses": [
+            {
+              "statusCode": "*",
+              "responseParameters": "*"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addMethodResponse": [
+          {
+            "statusCode": "*",
+            "responseParameters": "*"
+          }
+        ]
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/overall/GET": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "resource": "*",
+        "httpMethod": "*",
+        "integration": "*",
+        "options": "*"
+      }
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync/inventory/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApisyncinventoryOPTIONS0DD68A02"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:83:10)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)"
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync/inventory/POST/ApiPermission.InventoryBackendStackInventoryApiBF68F942.POST..sync.inventory": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApisyncinventoryPOSTApiPermissionInventoryBackendStackInventoryApiBF68F942POSTsyncinventoryC75605FE"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:83:35)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync/inventory/POST/ApiPermission.Test.InventoryBackendStackInventoryApiBF68F942.POST..sync.inventory": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApisyncinventoryPOSTApiPermissionTestInventoryBackendStackInventoryApiBF68F942POSTsyncinventory8C87FE4F"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:83:35)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync/inventory/POST/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApisyncinventoryPOSTAC45FC2D"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:83:35)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync/transactions/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApisynctransactionsOPTIONSCD51D834"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:84:10)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)"
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync/transactions/POST/ApiPermission.InventoryBackendStackInventoryApiBF68F942.POST..sync.transactions": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApisynctransactionsPOSTApiPermissionInventoryBackendStackInventoryApiBF68F942POSTsynctransactions484B7A99"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:84:38)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync/transactions/POST/ApiPermission.Test.InventoryBackendStackInventoryApiBF68F942.POST..sync.transactions": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApisynctransactionsPOSTApiPermissionTestInventoryBackendStackInventoryApiBF68F942POSTsynctransactions2B41C478"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:84:38)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/sync/transactions/POST/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApisynctransactionsPOST3524BE98"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:84:38)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/item/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApireportsitemOPTIONSBDCE6FCF"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:93:13)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)"
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/item/GET/ApiPermission.InventoryBackendStackInventoryApiBF68F942.GET..reports.item": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApireportsitemGETApiPermissionInventoryBackendStackInventoryApiBF68F942GETreportsitem802B12A7"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:93:33)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/item/GET/ApiPermission.Test.InventoryBackendStackInventoryApiBF68F942.GET..reports.item": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApireportsitemGETApiPermissionTestInventoryBackendStackInventoryApiBF68F942GETreportsitemC53D75A9"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:93:33)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/item/GET/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApireportsitemGETAD3C569C"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:93:33)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/date/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApireportsdateOPTIONS8B601563"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:94:13)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)"
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/date/GET/ApiPermission.InventoryBackendStackInventoryApiBF68F942.GET..reports.date": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApireportsdateGETApiPermissionInventoryBackendStackInventoryApiBF68F942GETreportsdateA8875FCB"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:94:33)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/date/GET/ApiPermission.Test.InventoryBackendStackInventoryApiBF68F942.GET..reports.date": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApireportsdateGETApiPermissionTestInventoryBackendStackInventoryApiBF68F942GETreportsdateD75823FE"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:94:33)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/date/GET/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApireportsdateGETD7148F49"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:94:33)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/overall/OPTIONS/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApireportsoverallOPTIONSA20EFA11"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addResource in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:95:13)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)"
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/overall/GET/ApiPermission.InventoryBackendStackInventoryApiBF68F942.GET..reports.overall": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApireportsoverallGETApiPermissionInventoryBackendStackInventoryApiBF68F942GETreportsoverallCB12A57F"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:95:36)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/overall/GET/ApiPermission.Test.InventoryBackendStackInventoryApiBF68F942.GET..reports.overall": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApireportsoverallGETApiPermissionTestInventoryBackendStackInventoryApiBF68F942GETreportsoverall62658235"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:95:36)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/InventoryBackendStack/InventoryApi/Default/reports/overall/GET/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "InventoryApireportsoverallGET3C8D7A85"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addMethod in aws-cdk-lib...",
+        "new InventoryBackendStack (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\lib\\inventory_backend-stack.js:95:36)",
+        "<anonymous> (C:\\Users\\alija\\Downloads\\inventory_app\\inventory_backend\\bin\\inventory_backend.js:8:1)",
+        "...node internals..."
+      ]
+    }
+  ]
+}

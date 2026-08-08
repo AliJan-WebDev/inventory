@@ -1,0 +1,2110 @@
+{
+ "Resources": {
+  "InventoryTableFD135387": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "itemId",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "KeySchema": [
+     {
+      "AttributeName": "itemId",
+      "KeyType": "HASH"
+     }
+    ],
+    "TableName": "Inventory"
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryTable/Resource"
+   }
+  },
+  "TransactionsTable0A011FCB": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "txnId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "itemId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "timestamp",
+      "AttributeType": "N"
+     },
+     {
+      "AttributeName": "date",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "itemId-index",
+      "KeySchema": [
+       {
+        "AttributeName": "itemId",
+        "KeyType": "HASH"
+       },
+       {
+        "AttributeName": "timestamp",
+        "KeyType": "RANGE"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     },
+     {
+      "IndexName": "date-index",
+      "KeySchema": [
+       {
+        "AttributeName": "date",
+        "KeyType": "HASH"
+       },
+       {
+        "AttributeName": "timestamp",
+        "KeyType": "RANGE"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "txnId",
+      "KeyType": "HASH"
+     }
+    ],
+    "TableName": "Transactions"
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/TransactionsTable/Resource"
+   }
+  },
+  "SyncInventoryFnServiceRole64BB65E7": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/SyncInventoryFn/ServiceRole/Resource"
+   }
+  },
+  "SyncInventoryFnServiceRoleDefaultPolicyD599B2D4": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:DeleteItem",
+        "dynamodb:GetItem",
+        "dynamodb:PutItem"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "InventoryTableFD135387",
+         "Arn"
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "SyncInventoryFnServiceRoleDefaultPolicyD599B2D4",
+    "Roles": [
+     {
+      "Ref": "SyncInventoryFnServiceRole64BB65E7"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/SyncInventoryFn/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "SyncInventoryFn4BFECAC4": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-221082213226-us-east-1",
+     "S3Key": "684b1d3d109b137fc1686f1a3bfa13085f20d0878b84d30b02d1a9b5a2f0ddce.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "API_KEY": "strong-secret4567",
+      "INVENTORY_TABLE": {
+       "Ref": "InventoryTableFD135387"
+      }
+     }
+    },
+    "FunctionName": "syncInventory",
+    "Handler": "syncInventory.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "SyncInventoryFnServiceRole64BB65E7",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "SyncInventoryFnServiceRoleDefaultPolicyD599B2D4",
+    "SyncInventoryFnServiceRole64BB65E7"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/SyncInventoryFn/Resource",
+    "aws:asset:path": "asset.684b1d3d109b137fc1686f1a3bfa13085f20d0878b84d30b02d1a9b5a2f0ddce",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "SyncInventoryFnLogGroup13CE72A2": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": {
+     "Fn::Join": [
+      "",
+      [
+       "/aws/lambda/",
+       {
+        "Ref": "SyncInventoryFn4BFECAC4"
+       }
+      ]
+     ]
+    },
+    "RetentionInDays": 731
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/SyncInventoryFn/LogGroup/Resource"
+   }
+  },
+  "SyncTransactionsFnServiceRole3F1D6C50": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/SyncTransactionsFn/ServiceRole/Resource"
+   }
+  },
+  "SyncTransactionsFnServiceRoleDefaultPolicy27E97399": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "dynamodb:PutItem",
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "TransactionsTable0A011FCB",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "TransactionsTable0A011FCB",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "SyncTransactionsFnServiceRoleDefaultPolicy27E97399",
+    "Roles": [
+     {
+      "Ref": "SyncTransactionsFnServiceRole3F1D6C50"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/SyncTransactionsFn/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "SyncTransactionsFn7FA985F4": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-221082213226-us-east-1",
+     "S3Key": "684b1d3d109b137fc1686f1a3bfa13085f20d0878b84d30b02d1a9b5a2f0ddce.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "API_KEY": "strong-secret4567",
+      "TRANSACTIONS_TABLE": {
+       "Ref": "TransactionsTable0A011FCB"
+      }
+     }
+    },
+    "FunctionName": "syncTransactions",
+    "Handler": "syncTransactions.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "SyncTransactionsFnServiceRole3F1D6C50",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "SyncTransactionsFnServiceRoleDefaultPolicy27E97399",
+    "SyncTransactionsFnServiceRole3F1D6C50"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/SyncTransactionsFn/Resource",
+    "aws:asset:path": "asset.684b1d3d109b137fc1686f1a3bfa13085f20d0878b84d30b02d1a9b5a2f0ddce",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "SyncTransactionsFnLogGroupC3EE3AB1": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": {
+     "Fn::Join": [
+      "",
+      [
+       "/aws/lambda/",
+       {
+        "Ref": "SyncTransactionsFn7FA985F4"
+       }
+      ]
+     ]
+    },
+    "RetentionInDays": 731
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/SyncTransactionsFn/LogGroup/Resource"
+   }
+  },
+  "GetInventoryFnServiceRole791211DD": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/GetInventoryFn/ServiceRole/Resource"
+   }
+  },
+  "GetInventoryFnServiceRoleDefaultPolicy393DBF34": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "dynamodb:Scan",
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "InventoryTableFD135387",
+         "Arn"
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "GetInventoryFnServiceRoleDefaultPolicy393DBF34",
+    "Roles": [
+     {
+      "Ref": "GetInventoryFnServiceRole791211DD"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/GetInventoryFn/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "GetInventoryFn920971C1": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-221082213226-us-east-1",
+     "S3Key": "684b1d3d109b137fc1686f1a3bfa13085f20d0878b84d30b02d1a9b5a2f0ddce.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "API_KEY": "strong-secret4567",
+      "INVENTORY_TABLE": {
+       "Ref": "InventoryTableFD135387"
+      }
+     }
+    },
+    "FunctionName": "getInventory",
+    "Handler": "getInventory.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "GetInventoryFnServiceRole791211DD",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "GetInventoryFnServiceRoleDefaultPolicy393DBF34",
+    "GetInventoryFnServiceRole791211DD"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/GetInventoryFn/Resource",
+    "aws:asset:path": "asset.684b1d3d109b137fc1686f1a3bfa13085f20d0878b84d30b02d1a9b5a2f0ddce",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "GetInventoryFnLogGroup21C4B61E": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": {
+     "Fn::Join": [
+      "",
+      [
+       "/aws/lambda/",
+       {
+        "Ref": "GetInventoryFn920971C1"
+       }
+      ]
+     ]
+    },
+    "RetentionInDays": 731
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/GetInventoryFn/LogGroup/Resource"
+   }
+  },
+  "GetItemTxnsFnServiceRoleBE3DBD7F": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/GetItemTxnsFn/ServiceRole/Resource"
+   }
+  },
+  "GetItemTxnsFnServiceRoleDefaultPolicy334EF5CC": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "dynamodb:Query",
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "TransactionsTable0A011FCB",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "TransactionsTable0A011FCB",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "GetItemTxnsFnServiceRoleDefaultPolicy334EF5CC",
+    "Roles": [
+     {
+      "Ref": "GetItemTxnsFnServiceRoleBE3DBD7F"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/GetItemTxnsFn/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "GetItemTxnsFn7C8E694A": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-221082213226-us-east-1",
+     "S3Key": "684b1d3d109b137fc1686f1a3bfa13085f20d0878b84d30b02d1a9b5a2f0ddce.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "API_KEY": "strong-secret4567",
+      "TRANSACTIONS_TABLE": {
+       "Ref": "TransactionsTable0A011FCB"
+      }
+     }
+    },
+    "FunctionName": "getItemTransactions",
+    "Handler": "getItemTransactions.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "GetItemTxnsFnServiceRoleBE3DBD7F",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "GetItemTxnsFnServiceRoleDefaultPolicy334EF5CC",
+    "GetItemTxnsFnServiceRoleBE3DBD7F"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/GetItemTxnsFn/Resource",
+    "aws:asset:path": "asset.684b1d3d109b137fc1686f1a3bfa13085f20d0878b84d30b02d1a9b5a2f0ddce",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "GetItemTxnsFnLogGroupE84A0D23": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": {
+     "Fn::Join": [
+      "",
+      [
+       "/aws/lambda/",
+       {
+        "Ref": "GetItemTxnsFn7C8E694A"
+       }
+      ]
+     ]
+    },
+    "RetentionInDays": 731
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/GetItemTxnsFn/LogGroup/Resource"
+   }
+  },
+  "GetDateTxnsFnServiceRoleAC366AA7": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/GetDateTxnsFn/ServiceRole/Resource"
+   }
+  },
+  "GetDateTxnsFnServiceRoleDefaultPolicy4964B394": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "dynamodb:Query",
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "TransactionsTable0A011FCB",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "TransactionsTable0A011FCB",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "GetDateTxnsFnServiceRoleDefaultPolicy4964B394",
+    "Roles": [
+     {
+      "Ref": "GetDateTxnsFnServiceRoleAC366AA7"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/GetDateTxnsFn/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "GetDateTxnsFn5FA48304": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-221082213226-us-east-1",
+     "S3Key": "684b1d3d109b137fc1686f1a3bfa13085f20d0878b84d30b02d1a9b5a2f0ddce.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "API_KEY": "strong-secret4567",
+      "TRANSACTIONS_TABLE": {
+       "Ref": "TransactionsTable0A011FCB"
+      }
+     }
+    },
+    "FunctionName": "getDateTransactions",
+    "Handler": "getDateTransactions.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "GetDateTxnsFnServiceRoleAC366AA7",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "GetDateTxnsFnServiceRoleDefaultPolicy4964B394",
+    "GetDateTxnsFnServiceRoleAC366AA7"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/GetDateTxnsFn/Resource",
+    "aws:asset:path": "asset.684b1d3d109b137fc1686f1a3bfa13085f20d0878b84d30b02d1a9b5a2f0ddce",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "GetDateTxnsFnLogGroup68990654": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": {
+     "Fn::Join": [
+      "",
+      [
+       "/aws/lambda/",
+       {
+        "Ref": "GetDateTxnsFn5FA48304"
+       }
+      ]
+     ]
+    },
+    "RetentionInDays": 731
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/GetDateTxnsFn/LogGroup/Resource"
+   }
+  },
+  "GetOverallStatsFnServiceRole568724A9": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/GetOverallStatsFn/ServiceRole/Resource"
+   }
+  },
+  "GetOverallStatsFnServiceRoleDefaultPolicy279DFC06": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "dynamodb:Scan",
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "TransactionsTable0A011FCB",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "TransactionsTable0A011FCB",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "GetOverallStatsFnServiceRoleDefaultPolicy279DFC06",
+    "Roles": [
+     {
+      "Ref": "GetOverallStatsFnServiceRole568724A9"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/GetOverallStatsFn/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "GetOverallStatsFn653400F6": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-221082213226-us-east-1",
+     "S3Key": "684b1d3d109b137fc1686f1a3bfa13085f20d0878b84d30b02d1a9b5a2f0ddce.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "API_KEY": "strong-secret4567",
+      "TRANSACTIONS_TABLE": {
+       "Ref": "TransactionsTable0A011FCB"
+      }
+     }
+    },
+    "FunctionName": "getOverallStats",
+    "Handler": "getOverallStats.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "GetOverallStatsFnServiceRole568724A9",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "GetOverallStatsFnServiceRoleDefaultPolicy279DFC06",
+    "GetOverallStatsFnServiceRole568724A9"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/GetOverallStatsFn/Resource",
+    "aws:asset:path": "asset.684b1d3d109b137fc1686f1a3bfa13085f20d0878b84d30b02d1a9b5a2f0ddce",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "GetOverallStatsFnLogGroup939FD0CD": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": {
+     "Fn::Join": [
+      "",
+      [
+       "/aws/lambda/",
+       {
+        "Ref": "GetOverallStatsFn653400F6"
+       }
+      ]
+     ]
+    },
+    "RetentionInDays": 731
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/GetOverallStatsFn/LogGroup/Resource"
+   }
+  },
+  "InventoryApi49B09E7D": {
+   "Type": "AWS::ApiGateway::RestApi",
+   "Properties": {
+    "Name": "inventory-api"
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Resource"
+   }
+  },
+  "InventoryApiDeployment382203FB9cbf8467cb683a660dc02339d9dd9e71": {
+   "Type": "AWS::ApiGateway::Deployment",
+   "Properties": {
+    "Description": "Automatically created by the RestApi construct",
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "DependsOn": [
+    "InventoryApiinventoryGET006FAEB1",
+    "InventoryApiinventoryOPTIONS05D0F3F5",
+    "InventoryApiinventory42862087",
+    "InventoryApiOPTIONS9CCF6FDB",
+    "InventoryApireportsdateGETD7148F49",
+    "InventoryApireportsdateOPTIONS8B601563",
+    "InventoryApireportsdate7C2D1FCB",
+    "InventoryApireportsitemGETAD3C569C",
+    "InventoryApireportsitemOPTIONSBDCE6FCF",
+    "InventoryApireportsitem1962B90B",
+    "InventoryApireportsOPTIONS21EC611A",
+    "InventoryApireportsoverallGET3C8D7A85",
+    "InventoryApireportsoverallOPTIONSA20EFA11",
+    "InventoryApireportsoverall3BB97BD9",
+    "InventoryApireports27D625B8",
+    "InventoryApisyncinventoryOPTIONS0DD68A02",
+    "InventoryApisyncinventoryPOSTAC45FC2D",
+    "InventoryApisyncinventory275CF56E",
+    "InventoryApisyncOPTIONS699DAC9B",
+    "InventoryApisyncC4B1DC8E",
+    "InventoryApisynctransactionsOPTIONSCD51D834",
+    "InventoryApisynctransactionsPOST3524BE98",
+    "InventoryApisynctransactionsEE1A4E4A"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Deployment/Resource",
+    "aws:cdk:do-not-refactor": true
+   }
+  },
+  "InventoryApiDeploymentStageprod5D1FE13B": {
+   "Type": "AWS::ApiGateway::Stage",
+   "Properties": {
+    "DeploymentId": {
+     "Ref": "InventoryApiDeployment382203FB9cbf8467cb683a660dc02339d9dd9e71"
+    },
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    },
+    "StageName": "prod"
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/DeploymentStage.prod/Resource"
+   }
+  },
+  "InventoryApiOPTIONS9CCF6FDB": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,x-api-key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,OPTIONS'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Fn::GetAtt": [
+      "InventoryApi49B09E7D",
+      "RootResourceId"
+     ]
+    },
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/OPTIONS/Resource"
+   }
+  },
+  "InventoryApisyncC4B1DC8E": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "InventoryApi49B09E7D",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "sync",
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/sync/Resource"
+   }
+  },
+  "InventoryApisyncOPTIONS699DAC9B": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,x-api-key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,OPTIONS'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "InventoryApisyncC4B1DC8E"
+    },
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/sync/OPTIONS/Resource"
+   }
+  },
+  "InventoryApisyncinventory275CF56E": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "InventoryApisyncC4B1DC8E"
+    },
+    "PathPart": "inventory",
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/sync/inventory/Resource"
+   }
+  },
+  "InventoryApisyncinventoryOPTIONS0DD68A02": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,x-api-key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,OPTIONS'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "InventoryApisyncinventory275CF56E"
+    },
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/sync/inventory/OPTIONS/Resource"
+   }
+  },
+  "InventoryApisyncinventoryPOSTApiPermissionInventoryBackendStackInventoryApiBF68F942POSTsyncinventoryC75605FE": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "SyncInventoryFn4BFECAC4",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:221082213226:",
+       {
+        "Ref": "InventoryApi49B09E7D"
+       },
+       "/",
+       {
+        "Ref": "InventoryApiDeploymentStageprod5D1FE13B"
+       },
+       "/POST/sync/inventory"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/sync/inventory/POST/ApiPermission.InventoryBackendStackInventoryApiBF68F942.POST..sync.inventory"
+   }
+  },
+  "InventoryApisyncinventoryPOSTApiPermissionTestInventoryBackendStackInventoryApiBF68F942POSTsyncinventory8C87FE4F": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "SyncInventoryFn4BFECAC4",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:221082213226:",
+       {
+        "Ref": "InventoryApi49B09E7D"
+       },
+       "/test-invoke-stage/POST/sync/inventory"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/sync/inventory/POST/ApiPermission.Test.InventoryBackendStackInventoryApiBF68F942.POST..sync.inventory"
+   }
+  },
+  "InventoryApisyncinventoryPOSTAC45FC2D": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "SyncInventoryFn4BFECAC4",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "InventoryApisyncinventory275CF56E"
+    },
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/sync/inventory/POST/Resource"
+   }
+  },
+  "InventoryApisynctransactionsEE1A4E4A": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "InventoryApisyncC4B1DC8E"
+    },
+    "PathPart": "transactions",
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/sync/transactions/Resource"
+   }
+  },
+  "InventoryApisynctransactionsOPTIONSCD51D834": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,x-api-key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,OPTIONS'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "InventoryApisynctransactionsEE1A4E4A"
+    },
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/sync/transactions/OPTIONS/Resource"
+   }
+  },
+  "InventoryApisynctransactionsPOSTApiPermissionInventoryBackendStackInventoryApiBF68F942POSTsynctransactions484B7A99": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "SyncTransactionsFn7FA985F4",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:221082213226:",
+       {
+        "Ref": "InventoryApi49B09E7D"
+       },
+       "/",
+       {
+        "Ref": "InventoryApiDeploymentStageprod5D1FE13B"
+       },
+       "/POST/sync/transactions"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/sync/transactions/POST/ApiPermission.InventoryBackendStackInventoryApiBF68F942.POST..sync.transactions"
+   }
+  },
+  "InventoryApisynctransactionsPOSTApiPermissionTestInventoryBackendStackInventoryApiBF68F942POSTsynctransactions2B41C478": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "SyncTransactionsFn7FA985F4",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:221082213226:",
+       {
+        "Ref": "InventoryApi49B09E7D"
+       },
+       "/test-invoke-stage/POST/sync/transactions"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/sync/transactions/POST/ApiPermission.Test.InventoryBackendStackInventoryApiBF68F942.POST..sync.transactions"
+   }
+  },
+  "InventoryApisynctransactionsPOST3524BE98": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "SyncTransactionsFn7FA985F4",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "InventoryApisynctransactionsEE1A4E4A"
+    },
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/sync/transactions/POST/Resource"
+   }
+  },
+  "InventoryApiinventory42862087": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "InventoryApi49B09E7D",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "inventory",
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/inventory/Resource"
+   }
+  },
+  "InventoryApiinventoryOPTIONS05D0F3F5": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,x-api-key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,OPTIONS'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "InventoryApiinventory42862087"
+    },
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/inventory/OPTIONS/Resource"
+   }
+  },
+  "InventoryApiinventoryGETApiPermissionInventoryBackendStackInventoryApiBF68F942GETinventory3013A1EE": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "GetInventoryFn920971C1",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:221082213226:",
+       {
+        "Ref": "InventoryApi49B09E7D"
+       },
+       "/",
+       {
+        "Ref": "InventoryApiDeploymentStageprod5D1FE13B"
+       },
+       "/GET/inventory"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/inventory/GET/ApiPermission.InventoryBackendStackInventoryApiBF68F942.GET..inventory"
+   }
+  },
+  "InventoryApiinventoryGETApiPermissionTestInventoryBackendStackInventoryApiBF68F942GETinventory83655BFF": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "GetInventoryFn920971C1",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:221082213226:",
+       {
+        "Ref": "InventoryApi49B09E7D"
+       },
+       "/test-invoke-stage/GET/inventory"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/inventory/GET/ApiPermission.Test.InventoryBackendStackInventoryApiBF68F942.GET..inventory"
+   }
+  },
+  "InventoryApiinventoryGET006FAEB1": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "GetInventoryFn920971C1",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "InventoryApiinventory42862087"
+    },
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/inventory/GET/Resource"
+   }
+  },
+  "InventoryApireports27D625B8": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "InventoryApi49B09E7D",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "reports",
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/reports/Resource"
+   }
+  },
+  "InventoryApireportsOPTIONS21EC611A": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,x-api-key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,OPTIONS'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "InventoryApireports27D625B8"
+    },
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/reports/OPTIONS/Resource"
+   }
+  },
+  "InventoryApireportsitem1962B90B": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "InventoryApireports27D625B8"
+    },
+    "PathPart": "item",
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/reports/item/Resource"
+   }
+  },
+  "InventoryApireportsitemOPTIONSBDCE6FCF": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,x-api-key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,OPTIONS'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "InventoryApireportsitem1962B90B"
+    },
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/reports/item/OPTIONS/Resource"
+   }
+  },
+  "InventoryApireportsitemGETApiPermissionInventoryBackendStackInventoryApiBF68F942GETreportsitem802B12A7": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "GetItemTxnsFn7C8E694A",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:221082213226:",
+       {
+        "Ref": "InventoryApi49B09E7D"
+       },
+       "/",
+       {
+        "Ref": "InventoryApiDeploymentStageprod5D1FE13B"
+       },
+       "/GET/reports/item"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/reports/item/GET/ApiPermission.InventoryBackendStackInventoryApiBF68F942.GET..reports.item"
+   }
+  },
+  "InventoryApireportsitemGETApiPermissionTestInventoryBackendStackInventoryApiBF68F942GETreportsitemC53D75A9": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "GetItemTxnsFn7C8E694A",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:221082213226:",
+       {
+        "Ref": "InventoryApi49B09E7D"
+       },
+       "/test-invoke-stage/GET/reports/item"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/reports/item/GET/ApiPermission.Test.InventoryBackendStackInventoryApiBF68F942.GET..reports.item"
+   }
+  },
+  "InventoryApireportsitemGETAD3C569C": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "GetItemTxnsFn7C8E694A",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "InventoryApireportsitem1962B90B"
+    },
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/reports/item/GET/Resource"
+   }
+  },
+  "InventoryApireportsdate7C2D1FCB": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "InventoryApireports27D625B8"
+    },
+    "PathPart": "date",
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/reports/date/Resource"
+   }
+  },
+  "InventoryApireportsdateOPTIONS8B601563": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,x-api-key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,OPTIONS'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "InventoryApireportsdate7C2D1FCB"
+    },
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/reports/date/OPTIONS/Resource"
+   }
+  },
+  "InventoryApireportsdateGETApiPermissionInventoryBackendStackInventoryApiBF68F942GETreportsdateA8875FCB": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "GetDateTxnsFn5FA48304",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:221082213226:",
+       {
+        "Ref": "InventoryApi49B09E7D"
+       },
+       "/",
+       {
+        "Ref": "InventoryApiDeploymentStageprod5D1FE13B"
+       },
+       "/GET/reports/date"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/reports/date/GET/ApiPermission.InventoryBackendStackInventoryApiBF68F942.GET..reports.date"
+   }
+  },
+  "InventoryApireportsdateGETApiPermissionTestInventoryBackendStackInventoryApiBF68F942GETreportsdateD75823FE": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "GetDateTxnsFn5FA48304",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:221082213226:",
+       {
+        "Ref": "InventoryApi49B09E7D"
+       },
+       "/test-invoke-stage/GET/reports/date"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/reports/date/GET/ApiPermission.Test.InventoryBackendStackInventoryApiBF68F942.GET..reports.date"
+   }
+  },
+  "InventoryApireportsdateGETD7148F49": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "GetDateTxnsFn5FA48304",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "InventoryApireportsdate7C2D1FCB"
+    },
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/reports/date/GET/Resource"
+   }
+  },
+  "InventoryApireportsoverall3BB97BD9": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "InventoryApireports27D625B8"
+    },
+    "PathPart": "overall",
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/reports/overall/Resource"
+   }
+  },
+  "InventoryApireportsoverallOPTIONSA20EFA11": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,x-api-key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,OPTIONS'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "InventoryApireportsoverall3BB97BD9"
+    },
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/reports/overall/OPTIONS/Resource"
+   }
+  },
+  "InventoryApireportsoverallGETApiPermissionInventoryBackendStackInventoryApiBF68F942GETreportsoverallCB12A57F": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "GetOverallStatsFn653400F6",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:221082213226:",
+       {
+        "Ref": "InventoryApi49B09E7D"
+       },
+       "/",
+       {
+        "Ref": "InventoryApiDeploymentStageprod5D1FE13B"
+       },
+       "/GET/reports/overall"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/reports/overall/GET/ApiPermission.InventoryBackendStackInventoryApiBF68F942.GET..reports.overall"
+   }
+  },
+  "InventoryApireportsoverallGETApiPermissionTestInventoryBackendStackInventoryApiBF68F942GETreportsoverall62658235": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "GetOverallStatsFn653400F6",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:221082213226:",
+       {
+        "Ref": "InventoryApi49B09E7D"
+       },
+       "/test-invoke-stage/GET/reports/overall"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/reports/overall/GET/ApiPermission.Test.InventoryBackendStackInventoryApiBF68F942.GET..reports.overall"
+   }
+  },
+  "InventoryApireportsoverallGET3C8D7A85": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "GetOverallStatsFn653400F6",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "InventoryApireportsoverall3BB97BD9"
+    },
+    "RestApiId": {
+     "Ref": "InventoryApi49B09E7D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/InventoryApi/Default/reports/overall/GET/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/+1ZbW/TMBD+Lfgj8gLaQEj91o0yqm2stOUDiqrqGl9Tb44dbGcjRPnvyM5LMyZAk9CYJn+IYt/55e6Jn/PZOYwO376LXr+AW3OQsOsDwTdRtbCQXFO4NeuKlRIyxTZRtYSNwLgi1r0/QYZkRF4SSnLQlluu5BmWZFQRuVfZMnfFBakp2XAhuEwvFHOi2fjrejaZr+eTz18miyWhRGOmbkDMlOBJSUZEowUuSU3/x4zA2KlQGxALTJRkoMupZPidjOKKcFfqralXD26/oidb6dGsqYBswyCqPhQycR7FFdm2xYHDupCW97UdSCZQt7Wkcc8VUd5wrWSG0jZzNZZNhuLYt3xJVn9VBjuCHU/eDs+ljjyuPEOdcWO4kjXlkEXVXPmoBcYUGbJjHzByzWXCcxDjJFFFawVt27gOYz9eaxzJQEKKzAcKjsazeigrx1reDQZLNeum6MJLXLVaayHZTaXgEntd7+gflcGF4EJw4Vm44OOWM402ch/Rug5L5TT3xrkvZmxhwaILiqYzKQz0eAP5r9h8wJqaozUYg9ZEY/ei5ig6LpJrtMdgsNuxfn1WVKjURNW5Sk+1KvK4IqIt7lNG+lhC709nSk0h5ylYvIUyquZo7DjncUV0Uxps+wy3UAh7orSZadwKnu7sZe4oZxw9QQh1e6l5yl29oaYTXaDdKXZH9BGBoW5EdUuSZjr6HnOhSod+XBGGJtE871lNCeS8S0J8Gr9vboY5xlKdq5QnIKZswOEgD3I25PR+9dCFhRT9kutEA654JZ2jUYVOsCP6ijZLuyGLV3UpsbV5o2sFXFpMNQwWshoQp7A7pfkPl0MPa9Oudyfy/ZfN0ddvcZDzMyzn+K3gGhkZbUEY/F17SjJv0hxNrqRpd0RjwRbmZJ+161Y9Aw0Z2p6mq7rF8uLOKA8dhAawAlhPEKx27whwB7gD3AHuAFZYmwHuAPc/gdufIZoO/SEirtz/LexvsXKwuxno/U35M9N2h3zvfF3vcehvSPx1ijtpcZm6xpeFzQtbU6kYRlfm1c3hm8j9wrwynB+0vyCiefP+CakqaAzfHAAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "InventoryBackendStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "InventoryApiEndpoint825CF96A": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "InventoryApi49B09E7D"
+      },
+      ".execute-api.us-east-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "InventoryApiDeploymentStageprod5D1FE13B"
+      },
+      "/"
+     ]
+    ]
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}
